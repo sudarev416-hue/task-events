@@ -5,8 +5,8 @@
 export function createButton() {
     const button = document.createElement('button');
     button.textContent = 'Удали меня';
-    document.body.append(button);
     button.addEventListener('click', () => button.remove());
+    document.body.appendChild(button);
 }
 
 /*
@@ -16,13 +16,15 @@ export function createButton() {
 */
 export function createArrList(arr) {
     const ul = document.createElement('ul');
-    for (let str of arr) {
+    arr.forEach((text) => {
         const li = document.createElement('li');
-        li.textContent = str;
-        ul.append(li);
-        li.addEventListener('mouseover', () => (li.title = str));
-    }
-    document.body.append(ul);
+        li.textContent = text;
+        li.addEventListener('mouseover', () => {
+            li.setAttribute('title', li.textContent);
+        });
+        ul.appendChild(li);
+    });
+    document.body.appendChild(ul);
 }
 
 /*
@@ -37,16 +39,15 @@ export function createLink() {
     const a = document.createElement('a');
     a.href = 'https://tensor.ru/';
     a.textContent = 'tensor';
-    document.body.append(a);
-    let bool = true;
+    let isFirstClick = true;
     a.addEventListener('click', function (event) {
-        if (bool) {
+        if (isFirstClick) {
             event.preventDefault();
-            bool = false;
-            a.textContent += ' https://tensor.ru/';
-            return;
+            a.textContent += ` ${a.href}`;
+            isFirstClick = false;
         }
     });
+    document.body.appendChild(a);
 }
 
 /*
@@ -65,10 +66,9 @@ export function createList() {
     const ul = document.createElement('ul');
     const li = document.createElement('li');
     li.textContent = 'Пункт';
-    ul.append(li);
+    ul.appendChild(li);
     const button = document.createElement('button');
     button.textContent = 'Добавить пункт';
-    document.body.append(ul, button);
     ul.addEventListener('click', function (event) {
         if (event.target && event.target.nodeName === 'LI') {
             event.target.textContent += '!';
@@ -77,6 +77,8 @@ export function createList() {
     button.addEventListener('click', () => {
         const new_li = document.createElement('li');
         new_li.textContent = 'Пункт';
-        ul.append(new_li);
+        ul.appendChild(new_li);
     });
+    document.body.appendChild(ul);
+    document.body.appendChild(button);
 }
